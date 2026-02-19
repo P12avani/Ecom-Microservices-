@@ -1,0 +1,427 @@
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 1437
+Server version: 8.0.40 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2024, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use ecomuserms;
+Database changed
+mysql> show tables;
++----------------------+
+| Tables_in_ecomuserms |
++----------------------+
+| credential           |
+| user                 |
++----------------------+
+2 rows in set (0.18 sec)
+
+mysql> use ecomuserms;
+Database changed
+mysql> drop ecomuserms;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'ecomuserms' at line 1
+mysql> drop database ecomuserms;
+Query OK, 2 rows affected (0.71 sec)
+
+mysql> use ecomproductms;
+Database changed
+mysql> show tables;
++-------------------------+
+| Tables_in_ecomproductms |
++-------------------------+
+| product                 |
+| products                |
++-------------------------+
+2 rows in set (0.00 sec)
+
+mysql> drop database ecomproductms;
+Query OK, 2 rows affected (0.10 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| adjava             |
+| diary              |
+| ecomcartms         |
+| ecomorderms        |
+| fullstack          |
+| information_schema |
+| jfs44              |
+| jsf44              |
+| mysql              |
+| pavani             |
+| performance_schema |
+| securitydb         |
+| students           |
+| sys                |
++--------------------+
+14 rows in set (0.02 sec)
+
+mysql> use ecomcartms;
+Database changed
+mysql> drop database ecomcartms;
+Query OK, 1 row affected (0.06 sec)
+
+mysql> use ecomorderms;
+Database changed
+mysql> drop database ecomorderms;
+Query OK, 2 rows affected (0.10 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| adjava             |
+| diary              |
+| fullstack          |
+| information_schema |
+| jfs44              |
+| jsf44              |
+| mysql              |
+| pavani             |
+| performance_schema |
+| securitydb         |
+| students           |
+| sys                |
++--------------------+
+12 rows in set (0.00 sec)
+
+mysql> use ecomuserms;
+Database changed
+mysql> show tables;
++----------------------+
+| Tables_in_ecomuserms |
++----------------------+
+| credential           |
+| user                 |
++----------------------+
+2 rows in set (0.01 sec)
+
+mysql> select * from user;
++---------+---------------------------+------------+-----------+------------+
+| user_id | email                     | first_name | last_name | phone      |
++---------+---------------------------+------------+-----------+------------+
+|       1 | polipallipavani@gmail.com | Pavani     | Polipalli | 9876543210 |
++---------+---------------------------+------------+-----------+------------+
+1 row in set (0.04 sec)
+
+mysql> select * from credential;
++---------------+------------+------------+-----------+---------+
+| credential_id | password   | role       | username  | user_id |
++---------------+------------+------------+-----------+---------+
+|             1 | pavani@123 | ROLE_USER  | pavani123 |       1 |
+|             2 | renuka@123 | ROLE_ADMIN | renuka123 |       2 |
++---------------+------------+------------+-----------+---------+
+2 rows in set (0.02 sec)
+
+mysql> select * from user;
++---------+----------------------------+------------+-----------+------------+
+| user_id | email                      | first_name | last_name | phone      |
++---------+----------------------------+------------+-----------+------------+
+|       1 | polipallipavani@gmail.com  | Pavani     | Polipalli | 9876543210 |
+|       2 | polipalliRenuka@gmail.com  | Renuka     | Polipalli | 9876543219 |
+|       3 | polipalliKarthik@gmail.com | Karthik    | Polipalli | 9876543218 |
++---------+----------------------------+------------+-----------+------------+
+3 rows in set (0.01 sec)
+
+mysql> select * from credential;
++---------------+-------------+------------+------------+---------+
+| credential_id | password    | role       | username   | user_id |
++---------------+-------------+------------+------------+---------+
+|             1 | pavani@123  | ROLE_USER  | pavani123  |       1 |
+|             2 | renuka@123  | ROLE_ADMIN | renuka123  |       2 |
+|             3 | karthik@123 | ROLE_USER  | karthik123 |       3 |
++---------------+-------------+------------+------------+---------+
+3 rows in set (0.00 sec)
+
+mysql> select * from user;
++---------+----------------------------+------------+-----------+------------+
+| user_id | email                      | first_name | last_name | phone      |
++---------+----------------------------+------------+-----------+------------+
+|       1 | polipallipavani@gmail.com  | Pavani     | Polipalli | 9876543210 |
+|       2 | polipalliRenuka@gmail.com  | Renuka     | Polipalli | 9876543219 |
+|       3 | polipalliKarthik@gmail.com | Karthik    | Polipalli | 9876543218 |
+|       4 | polipalliNaveen@gmail.com  | Naveen     | Polipalli | 9876543217 |
++---------+----------------------------+------------+-----------+------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from credential;
++---------------+-------------+------------+------------+---------+
+| credential_id | password    | role       | username   | user_id |
++---------------+-------------+------------+------------+---------+
+|             1 | pavani@123  | ROLE_USER  | pavani123  |       1 |
+|             2 | renuka@123  | ROLE_ADMIN | renuka123  |       2 |
+|             3 | karthik@123 | ROLE_USER  | karthik123 |       3 |
+|             4 | navi@123    | ROLE_ADMIN | navi123    |       4 |
++---------------+-------------+------------+------------+---------+
+4 rows in set (0.00 sec)
+
+mysql> select * from user;
++---------+----------------------------+------------+-----------+------------+
+| user_id | email                      | first_name | last_name | phone      |
++---------+----------------------------+------------+-----------+------------+
+|       1 | polipallipavani@gmail.com  | Pavani     | Polipalli | 9876543210 |
+|       2 | polipalliRenuka@gmail.com  | Renuka     | Polipalli | 9876543219 |
+|       3 | polipalliKarthik@gmail.com | Karthik    | Polipalli | 9876543218 |
+|       4 | polipalliNaveen@gmail.com  | Naveen     | Polipalli | 9876543217 |
+|       5 | polipalliLucky@gmail.com   | Lucky      | Polipalli | 9876543216 |
++---------+----------------------------+------------+-----------+------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from credential;
++---------------+-------------+------------+------------+---------+
+| credential_id | password    | role       | username   | user_id |
++---------------+-------------+------------+------------+---------+
+|             1 | pavani@123  | ROLE_USER  | pavani123  |       1 |
+|             2 | renuka@123  | ROLE_ADMIN | renuka123  |       2 |
+|             3 | karthik@123 | ROLE_USER  | karthik123 |       3 |
+|             4 | navi@123    | ROLE_ADMIN | navi123    |       4 |
+|             5 | lucky@123   | ROLE_USER  | lucky123   |       5 |
++---------------+-------------+------------+------------+---------+
+5 rows in set (0.01 sec)
+
+mysql> select * from user;
++---------+----------------------------+------------+-----------+------------+
+| user_id | email                      | first_name | last_name | phone      |
++---------+----------------------------+------------+-----------+------------+
+|       1 | polipallipavani@gmail.com  | Pavani     | Polipalli | 9876543210 |
+|       2 | polipalliRenuka@gmail.com  | Renuka     | Polipalli | 9876543219 |
+|       3 | polipalliKarthik@gmail.com | Karthik    | Polipalli | 9876543218 |
+|       4 | polipalliNaveen@gmail.com  | Naveen     | Polipalli | 9876543217 |
+|       5 | polipalliLucky@gmail.com   | Lucky      | Polipalli | 9876543216 |
+|       6 | polipalliLasya@gmail.com   | Lasya      | Polipalli | 9876543215 |
++---------+----------------------------+------------+-----------+------------+
+6 rows in set (0.00 sec)
+
+mysql> select * from credential;
++---------------+-------------+------------+------------+---------+
+| credential_id | password    | role       | username   | user_id |
++---------------+-------------+------------+------------+---------+
+|             1 | pavani@123  | ROLE_USER  | pavani123  |       1 |
+|             2 | renuka@123  | ROLE_ADMIN | renuka123  |       2 |
+|             3 | karthik@123 | ROLE_USER  | karthik123 |       3 |
+|             4 | navi@123    | ROLE_ADMIN | navi123    |       4 |
+|             5 | lucky@123   | ROLE_USER  | lucky123   |       5 |
+|             6 | lasi@123    | ROLE_ADMIN | lasi123    |       6 |
++---------------+-------------+------------+------------+---------+
+6 rows in set (0.00 sec)
+
+mysql> use ecomproductms;
+Database changed
+mysql> show tables;
++-------------------------+
+| Tables_in_ecomproductms |
++-------------------------+
+| products                |
++-------------------------+
+1 row in set (0.04 sec)
+
+mysql> select * from products;
++----+----------------------------+---------------+--------+----------+-------+
+| id | created_at                 | description   | name   | price    | stock |
++----+----------------------------+---------------+--------+----------+-------+
+|  1 | 2026-02-19 14:56:19.958363 | HP Intel Core | Laptop | 85000.00 |    10 |
++----+----------------------------+---------------+--------+----------+-------+
+1 row in set (0.01 sec)
+
+mysql> select * from products;
++----+----------------------------+--------------------+------------+----------+-------+
+| id | created_at                 | description        | name       | price    | stock |
++----+----------------------------+--------------------+------------+----------+-------+
+|  1 | 2026-02-19 14:56:19.958363 | HP Intel Core      | Laptop     | 85000.00 |    10 |
+|  2 | 2026-02-19 14:58:22.809307 | Samsung Galaxy S23 | Smartphone | 75000.00 |    15 |
++----+----------------------------+--------------------+------------+----------+-------+
+2 rows in set (0.01 sec)
+
+mysql> select * from products;
++----+----------------------------+--------------------+------------+----------+-------+
+| id | created_at                 | description        | name       | price    | stock |
++----+----------------------------+--------------------+------------+----------+-------+
+|  1 | 2026-02-19 14:56:19.958363 | HP Intel Core      | Laptop     | 85000.00 |    10 |
+|  2 | 2026-02-19 14:58:22.809307 | Samsung Galaxy S23 | Smartphone | 75000.00 |    15 |
+|  3 | 2026-02-19 14:59:10.153129 | Apple iPad Air     | Tablet     | 65000.00 |     8 |
++----+----------------------------+--------------------+------------+----------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select * from products;
++----+----------------------------+--------------------+------------+----------+-------+
+| id | created_at                 | description        | name       | price    | stock |
++----+----------------------------+--------------------+------------+----------+-------+
+|  1 | 2026-02-19 14:56:19.958363 | HP Intel Core      | Laptop     | 85000.00 |    10 |
+|  2 | 2026-02-19 14:58:22.809307 | Samsung Galaxy S23 | Smartphone | 75000.00 |    15 |
+|  3 | 2026-02-19 14:59:10.153129 | Apple iPad Air     | Tablet     | 65000.00 |     8 |
+|  4 | 2026-02-19 14:59:59.763508 | Sony WH-1000XM5    | Headphones | 25000.00 |    20 |
++----+----------------------------+--------------------+------------+----------+-------+
+4 rows in set (0.01 sec)
+
+mysql> select * from products;
++----+----------------------------+----------------------+------------+----------+-------+
+| id | created_at                 | description          | name       | price    | stock |
++----+----------------------------+----------------------+------------+----------+-------+
+|  1 | 2026-02-19 14:56:19.958363 | HP Intel Core        | Laptop     | 85000.00 |    10 |
+|  2 | 2026-02-19 14:58:22.809307 | Samsung Galaxy S23   | Smartphone | 75000.00 |    15 |
+|  3 | 2026-02-19 14:59:10.153129 | Apple iPad Air       | Tablet     | 65000.00 |     8 |
+|  4 | 2026-02-19 14:59:59.763508 | Sony WH-1000XM5      | Headphones | 25000.00 |    20 |
+|  5 | 2026-02-19 15:00:50.939980 | Apple Watch Series 9 | Smartwatch | 45000.00 |    12 |
++----+----------------------------+----------------------+------------+----------+-------+
+5 rows in set (0.00 sec)
+
+mysql> select * from products;
++----+----------------------------+----------------------+------------+----------+-------+
+| id | created_at                 | description          | name       | price    | stock |
++----+----------------------------+----------------------+------------+----------+-------+
+|  1 | 2026-02-19 14:56:19.958363 | HP Intel Core        | Laptop     | 85000.00 |    10 |
+|  2 | 2026-02-19 14:58:22.809307 | Samsung Galaxy S23   | Smartphone | 75000.00 |    15 |
+|  3 | 2026-02-19 14:59:10.153129 | Apple iPad Air       | Tablet     | 65000.00 |     8 |
+|  4 | 2026-02-19 14:59:59.763508 | Sony WH-1000XM5      | Headphones | 25000.00 |    20 |
+|  5 | 2026-02-19 15:00:50.939980 | Apple Watch Series 9 | Smartwatch | 45000.00 |    12 |
+|  6 | 2026-02-19 15:01:36.584348 | LG UltraGear 27-inch | Monitor    | 30000.00 |     6 |
++----+----------------------------+----------------------+------------+----------+-------+
+6 rows in set (0.00 sec)
+
+mysql> use ecomcartms;
+Database changed
+mysql> show tables;
++----------------------+
+| Tables_in_ecomcartms |
++----------------------+
+| cart_items           |
++----------------------+
+1 row in set (0.17 sec)
+
+mysql> select * from cart_items;
++----+----------------------------+------------+----------+---------+
+| id | added_at                   | product_id | quantity | user_id |
++----+----------------------------+------------+----------+---------+
+|  1 | 2026-02-19 15:16:47.195069 |          1 |        2 |       1 |
+|  2 | 2026-02-19 15:17:29.044357 |          2 |        1 |       1 |
+|  3 | 2026-02-19 15:17:45.259807 |          3 |        4 |       1 |
+|  4 | 2026-02-19 15:18:01.239457 |          1 |        1 |       2 |
+|  5 | 2026-02-19 15:18:12.457165 |          3 |        4 |       2 |
+|  6 | 2026-02-19 15:18:35.053877 |          2 |        3 |       3 |
+|  7 | 2026-02-19 15:18:58.367862 |          5 |        1 |       3 |
++----+----------------------------+------------+----------+---------+
+7 rows in set (0.05 sec)
+
+mysql> select * from cart_items;
++----+----------------------------+------------+----------+---------+
+| id | added_at                   | product_id | quantity | user_id |
++----+----------------------------+------------+----------+---------+
+|  1 | 2026-02-19 15:16:47.195069 |          1 |        2 |       1 |
+|  2 | 2026-02-19 15:17:29.044357 |          2 |        1 |       1 |
+|  3 | 2026-02-19 15:17:45.259807 |          3 |        4 |       1 |
+|  4 | 2026-02-19 15:18:01.239457 |          1 |        1 |       2 |
+|  5 | 2026-02-19 15:18:12.457165 |          3 |        4 |       2 |
+|  6 | 2026-02-19 15:18:35.053877 |          2 |        3 |       3 |
+|  7 | 2026-02-19 15:18:58.367862 |          5 |        3 |       3 |
++----+----------------------------+------------+----------+---------+
+7 rows in set (0.02 sec)
+
+mysql> use ecomorderms;
+Database changed
+mysql> show tables;
++-----------------------+
+| Tables_in_ecomorderms |
++-----------------------+
+| order_items           |
+| orders                |
++-----------------------+
+2 rows in set (0.04 sec)
+
+mysql> select * from orders;
++----+----------------------------+--------+-------------+---------+
+| id | palced_at                  | status | total_price | user_id |
++----+----------------------------+--------+-------------+---------+
+|  1 | 2026-02-19 15:32:55.309494 | PLACED |   505000.00 |       1 |
++----+----------------------------+--------+-------------+---------+
+1 row in set (0.01 sec)
+
+mysql> select * from orders;
++----+----------------------------+--------+-------------+---------+
+| id | palced_at                  | status | total_price | user_id |
++----+----------------------------+--------+-------------+---------+
+|  1 | 2026-02-19 15:32:55.309494 | PLACED |   505000.00 |       1 |
+|  2 | 2026-02-19 15:33:28.172047 | PLACED |   345000.00 |       2 |
++----+----------------------------+--------+-------------+---------+
+2 rows in set (0.00 sec)
+
+mysql> use ecompaymentms;
+Database changed
+mysql> show tables;
++-------------------------+
+| Tables_in_ecompaymentms |
++-------------------------+
+| payments                |
++-------------------------+
+1 row in set (0.02 sec)
+
+mysql> select * from payments;
++----+-----------+----------+----------------------------+---------+---------+
+| id | amount    | order_id | payment_time               | status  | user_id |
++----+-----------+----------+----------------------------+---------+---------+
+|  1 | 505000.00 |        1 | 2026-02-19 15:42:49.425554 | SUCCESS |       1 |
++----+-----------+----------+----------------------------+---------+---------+
+1 row in set (0.03 sec)
+
+mysql> use ecomshippingms;
+Database changed
+mysql> show tables;
++--------------------------+
+| Tables_in_ecomshippingms |
++--------------------------+
+| shipping_info            |
++--------------------------+
+1 row in set (0.03 sec)
+
+mysql> select * from shipping_info;
++----+---------+----------------------------+----------+----------------------------+-----------------+-----------+
+| id | carrier | delivery_date              | order_id | shipped_at                 | shipping_method | status    |
++----+---------+----------------------------+----------+----------------------------+-----------------+-----------+
+|  1 | FedEx   | 2026-02-19 15:50:00.523216 |        1 | 2026-02-19 15:47:49.160401 | Next-Day        | DELIVERED |
++----+---------+----------------------------+----------+----------------------------+-----------------+-----------+
+1 row in set (0.02 sec)
+
+mysql> use ecomfavouritems;
+Database changed
+mysql> show tables;
++---------------------------+
+| Tables_in_ecomfavouritems |
++---------------------------+
+| favourites                |
++---------------------------+
+1 row in set (0.04 sec)
+
+mysql> select * from favourites;
++----+----------------------------+------------+---------+
+| id | added_at                   | product_id | user_id |
++----+----------------------------+------------+---------+
+|  1 | 2026-02-19 15:53:50.474566 |          5 |       2 |
+|  2 | 2026-02-19 15:54:08.248930 |          4 |       3 |
+|  3 | 2026-02-19 15:54:13.487152 |          4 |       4 |
+|  4 | 2026-02-19 15:54:21.501136 |          5 |       4 |
+|  5 | 2026-02-19 15:54:28.827470 |          6 |       4 |
+|  6 | 2026-02-19 15:54:35.097386 |          6 |       5 |
+|  7 | 2026-02-19 15:54:43.317271 |          3 |       3 |
++----+----------------------------+------------+---------+
+7 rows in set (0.01 sec)
+
+mysql> select * from favourites;
++----+----------------------------+------------+---------+
+| id | added_at                   | product_id | user_id |
++----+----------------------------+------------+---------+
+|  1 | 2026-02-19 15:53:50.474566 |          5 |       2 |
+|  2 | 2026-02-19 15:54:08.248930 |          4 |       3 |
+|  3 | 2026-02-19 15:54:13.487152 |          4 |       4 |
+|  4 | 2026-02-19 15:54:21.501136 |          5 |       4 |
+|  5 | 2026-02-19 15:54:28.827470 |          6 |       4 |
+|  6 | 2026-02-19 15:54:35.097386 |          6 |       5 |
++----+----------------------------+------------+---------+
+6 rows in set (0.00 sec)
+
